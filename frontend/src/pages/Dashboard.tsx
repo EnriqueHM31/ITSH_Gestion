@@ -1,134 +1,76 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuthStore } from "../store/auth";
-import { useSpacesStore } from "../store/espacios";
-
-import Spaces from "./Espacios";
+import Espacios from "./Espacios";
 import Horarios from "./Horarios";
 import Incidencias from "./Incidencias";
 import Mantenimiento from "./Mantenimiento";
 
-type Role = "administrador" | "academico" | "prefecto";
-
 export default function Dashboard() {
-    const [activeSection, setActiveSection] = useState("dashboard");
-
+    const [activeSection, setActiveSection] = useState("espacios");
     const navigate = useNavigate();
 
-    const { user, logout } = useAuthStore();
-    const { getAllSpaces } = useSpacesStore();
+    const menuItems = [
+        "espacios",
+        "horarios",
+        "incidencias",
+        "mantenimiento",
+    ];
 
-    useEffect(() => {
-        const storedUser = localStorage.getItem("user");
-
-        if (!storedUser) {
-            navigate("/", { replace: true });
-            return;
-        }
-
-        if (!user) {
-            useAuthStore.setState({
-                user: JSON.parse(storedUser),
-                isAuthenticated: true,
-            });
-        }
-
-        getAllSpaces();
-    }, []);
-
-    useEffect(() => {
-        if (!user) return;
-
-        const validRoles: Role[] = [
-            "administrador",
-            "academico",
-            "prefecto",
-        ];
-
-        if (!validRoles.includes(user.rol as Role)) {
-            navigate("/", { replace: true });
-        }
-    }, [user]);
-
-    const handleLogout = async () => {
-        await logout();
-        localStorage.removeItem("user");
-        navigate("/", { replace: true });
-    };
-
-    const menuByRole: Record<Role, string[]> = {
-        administrador: [
-            "dashboard",
-            "espacios",
-            "horarios",
-            "incidencias",
-            "mantenimiento",
-        ],
-        academico: [
-            "dashboard",
-            "espacios",
-            "horarios",
-            "incidencias",
-        ],
-        prefecto: [
-            "dashboard",
-            "horarios",
-            "incidencias",
-            "mantenimiento",
-        ],
+    const handleLogout = () => {
+        navigate("/login", { replace: true });
     };
 
     const renderContent = () => {
         switch (activeSection) {
             case "espacios":
-                return <Spaces />;
+                return <Espacios />;
             case "horarios":
                 return <Horarios />;
             case "incidencias":
                 return <Incidencias />;
             case "mantenimiento":
                 return <Mantenimiento />;
-            default:
-                return <div>Dashboard</div>;
+
         }
     };
 
-    if (!user) {
-        return (
-            <div className="min-h-screen flex items-center justify-center bg-black text-white">
-                Cargando...
-            </div>
-        );
-    }
-
     return (
-        <div className="min-h-screen flex bg-black text-white">
-            <aside className="w-64 p-6 bg-black/40 border-r border-blue-500/20">
+        <div className="h-screen flex bg-black text-white overflow-hidden">
+            {/* SIDEBAR FIJO */}
+            <aside className="w-64 p-6 bg-black/40 border-r border-blue-500/20 flex flex-col">
                 <h1 className="text-blue-400 text-2xl font-bold mb-6">
                     AcadSpace
                 </h1>
 
-                <nav className="space-y-3">
-                    {menuByRole[user.rol as Role]?.map((item) => (
-                        <button
-                            key={item}
-                            onClick={() => setActiveSection(item)}
-                            className="block w-full text-left p-2 hover:bg-blue-600 rounded"
-                        >
-                            {item}
-                        </button>
-                    ))}
+                <nav className="space-y-2 flex-1">
+                    {menuItems.map((item) => {
+                        const isActive = activeSection === item;
+
+                        return (
+                            <button
+                                key={item}
+                                onClick={() => setActiveSection(item)}
+                                className={`w-full text-left p-2 rounded capitalize transition-all ${isActive
+                                    ? "bg-blue-600 text-white"
+                                    : "hover:bg-blue-600/40 text-gray-300"
+                                    }`}
+                            >
+                                {item}
+                            </button>
+                        );
+                    })}
                 </nav>
 
                 <button
                     onClick={handleLogout}
-                    className="mt-10 text-red-400"
+                    className="text-red-400 hover:text-red-300 mt-4"
                 >
                     Cerrar sesión
                 </button>
             </aside>
 
-            <main className="flex-1 p-6">
+            {/* CONTENIDO CON SCROLL */}
+            <main className="flex-1 p-6 overflow-y-auto h-screen">
                 {renderContent()}
             </main>
         </div>

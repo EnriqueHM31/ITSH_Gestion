@@ -26,7 +26,7 @@ app.get("/", (req, res) => {
 });
 
 // montar router
-app.use("/auth", LoginRouter);
+app.use("/", LoginRouter);
 app.use("/espacios", EspaciosRouter);
 app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);

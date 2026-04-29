@@ -1,5 +1,5 @@
 import { Suspense, lazy } from "react";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import ProtectedRoute from "./Protected";
 
@@ -20,13 +20,10 @@ export default function AppRoutes() {
     <BrowserRouter>
       <Suspense fallback={<Loader />}>
         <Routes>
-          {/* root */}
-          <Route path="/" element={<Navigate to="/login" replace />} />
+          <Route path="/" element={<Login />} />
 
-          {/* login */}
           <Route path="/login" element={<Login />} />
 
-          {/* PROTEGIDA */}
           <Route
             path="/dashboard"
             element={
@@ -36,7 +33,6 @@ export default function AppRoutes() {
             }
           />
 
-          {/* fallback */}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
