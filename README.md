@@ -1,8 +1,8 @@
-# 📌 Concurso - Sistema de Gestión de Espacios Académicos
+# 📌 ITSH_Gestion - Sistema de Gestión de Espacios Académicos
 
 ## 🧾 Nombre del proyecto
 
-**Concurso**
+**ITSH_Gestion**
 
 Sistema web para la gestión de espacios académicos, horarios, incidencias y mantenimiento dentro de una institución educativa.
 
@@ -59,12 +59,12 @@ Frontend: http://localhost:5173
 Backend: http://localhost:3000
 👤 Usuarios de prueba
 Rol	Correo	Contraseña
-Administrador	admin@uni.edu
-	123456
-Académico	profe@uni.edu
-	123456
-Prefecto	prefecto@uni.edu
-	123456
+Administrador	juan.perez@escuela.edu
+	pass123
+Académico	maria.lopez@escuela.edu
+	pass123
+Prefecto	carlos.ramirez@escuela.edu
+	pass123
 🔐 Autenticación
 Login con correo y contraseña
 Sesión almacenada en localStorage
@@ -80,18 +80,6 @@ frontend/
 backend/
 ├── routes/
 ├── database/
-├── server.js
-🚀 Funcionalidades
-Login de usuarios
-Dashboard dinámico por roles
-Gestión de espacios académicos
-Control de horarios
-Registro de incidencias
-Mantenimiento de espacios
-Cierre de sesión
-🔐 Notas importantes
-Proyecto de carácter académico
-No listo para producción
-Se recomienda implementar JWT o sesiones seguras en futuras versiones
-Validación de roles en frontend y backend
+├── index.js
+
 ```
